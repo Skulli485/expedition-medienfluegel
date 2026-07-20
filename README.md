@@ -1,5 +1,57 @@
-# Vue 3 + Vite
+# Expedition Medienflügel
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Prototyp aus dem W3-Wochenstart-Paket „OPERATION FLÜGELBAU" (Vue.js Deep Dive, Morphos GmbH).
+Ein Archiv bekommt einen neuen Medienflügel mit drei Sälen — von Hand gebaut, ohne Router
+oder Store, um bewusst an die Grenzen dieses Ansatzes zu stoßen.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Was gebaut wurde
+
+- **Drei Säle von Hand:** `SaalSerien`, `SaalDokumentation`, `SaalArchivkeller` zeigen je ihren
+  Teil des Bestands als Karten. Der Bestand liegt zentral in `src/bestand.js` (9 Datensätze aus
+  dem TVMaze-Katalog) und wird ausschließlich als Prop `karten` an die Säle gereicht.
+- **Saalwechsel:** eine `currentSaal`-Ref in `App.vue`, gesteuert über eine kleine Navigation mit
+  drei Pill-Buttons (grüner Akzent, `aria-pressed` für den aktiven Saal).
+- **Design:** eigene Anpassung der Saal-Navigation (abgerundete Pill-Buttons statt Standard-Buttons,
+  Akzentfarbe `#42b883`) über `src/style.css`, sonst schlankes, unverändertes Vite-Scaffold.
+- **Drei dokumentierte Risse** (`befunde.md`): Reload wirft `currentSaal` auf den Startwert zurück,
+  der Zurück-Knopf des Browsers kennt keinen Saalwechsel, ein geteilter Link trägt den aktiven Saal
+  nicht. Alle drei mit demselben Befund: der Zustand lebt nur im Speicher des Tabs, die Adresse
+  trägt nichts davon.
+
+## Bewusste Einschränkungen
+
+Laut Aufgabenstellung heute ohne Bau-Bibliotheken: kein `vue-router`, kein Pinia, kein
+`provide/inject` statt Props. Genau diese Lücke erzeugt die drei Risse — sie sind der Aufhänger für
+die kommenden Tage der Woche (`vue-router` am Dienstag, Pinia am Mittwoch).
+
+## Projektstruktur
+
+```text
+src/
+├── App.vue                       Bestand, currentSaal-Ref, Saalwechsel
+├── bestand.js                    9 Katalogkarten, aufgeteilt über das Feld saal
+├── style.css                     Saal-Navigation, Karten-Grid
+└── components/
+    ├── SaalSerien.vue
+    ├── SaalDokumentation.vue
+    └── SaalArchivkeller.vue
+befunde.md                        drei Befund-Zettel zu den drei Rissen
+```
+
+## Setup
+
+```sh
+bun install
+bun dev
+```
+
+Build:
+
+```sh
+bun run build
+```
+
+## Entwicklung
+
+Vue 3 `<script setup>` SFCs mit Vite. Mehr zur IDE-Unterstützung im
+[Vue-Docs Scaling-up-Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).

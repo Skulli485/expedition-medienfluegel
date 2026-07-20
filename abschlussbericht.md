@@ -1,0 +1,66 @@
+# Abschlussbericht · OPERATION FLÜGELBAU · Expedition Medienflügel
+
+Diese Datei ist eine reine Arbeitsnotiz zum Abschluss von Station 2 (und Vorarbeit für 1/9/11).
+Sie ersetzt keine der Original-Aufgaben-Dateien und ist nicht Teil des Projekt-Commits.
+
+## 1. Erledigte Stationen
+
+Phase 1–9 und 11 vollständig abgeschlossen (Auftragsanalyse, Projekt-Setup, Basislager, Bestand,
+drei Säle, technische Prüfung, DevTools, drei Befunde, Codebefund, Commit).
+Phase 10 (Station 3 „Selbstcheck" und Station 4 „Wochenkarte") ist die eigene Übung des Users
+und bleibt bewusst offen.
+
+## 2. Erstellte/geänderte Dateien
+
+Alle in `expedition-medienfluegel/` (Geschwisterordner zum Aufgaben-Paket):
+
+- `src/App.vue`, `src/style.css` — neu geschrieben
+- `src/bestand.js` — neu (9 Datensätze, exakt aus `expedition_medienfluegel.html` übernommen)
+- `src/components/SaalSerien.vue`, `SaalDokumentation.vue`, `SaalArchivkeller.vue` — neu
+- `befunde.md` — neu (drei bestätigte Befund-Zettel)
+- Entfernt: `src/components/HelloWorld.vue`, Demo-Assets (`hero.png`, `vite.svg`, `vue.svg`), `public/icons.svg`
+- Unangetastet: `vite.config.js`, `package.json`, `index.html`, `main.js`
+
+Zusätzlich im Paketordner (nicht Teil des Expedition-Commits): `phase1_auftragsanalyse.md`, `abschlussbericht.md`
+
+## 3. Ergebnis `bun run build`
+
+✅ Zuletzt fehlerfrei, 15 Module transformiert, keine Fehler oder Warnungen.
+
+## 4. Zeilenzahl der drei Saal-Komponenten
+
+Je 27 Zeilen (`SaalSerien.vue`, `SaalDokumentation.vue`, `SaalArchivkeller.vue`) — alle unter dem
+Limit von 40 Zeilen.
+
+## 5. Status der drei Befunde
+
+Alle drei vollständig, mit vom User bestätigten Beobachtungen — durchgehend passend zur Hypothese:
+Der Zustand (`currentSaal`) lebt ausschließlich im Speicher des Browser-Tabs, die Adresse trägt
+nichts davon.
+
+- **Riss 1 (Reload):** F5 im Archivkeller → landet wieder im Saal Serien (Startsaal).
+- **Riss 2 (Browser-Zurück):** Zurück-Knopf nach mehreren Saalwechseln → verlässt die Anwendung,
+  landet auf der Startseite des Browsers.
+- **Riss 3 (Link teilen):** Kopierte Archivkeller-URL in neuem Fenster → startet wieder bei Serien.
+
+## 6. Status der DevTools-Prüfung
+
+Durchgeführt und vom User per Screenshot bestätigt:
+- `currentSaal` als `Ref` in `App.vue` sichtbar
+- `karten` als `Computed` mit korrekt gefilterten Props pro Saal
+- Live-Wechsel im Komponentenbaum (`SaalSerien` ↔ `SaalDokumentation` ↔ `SaalArchivkeller`)
+- Adresse bleibt bei jedem Saalwechsel unverändert (`localhost:5173/`)
+
+## 7. Commit
+
+`4e21fdd` — „Expedition Medienflügel: drei Säle von Hand, drei Befunde". Kein Push, lokal.
+
+Nachträglich wurde noch das Design der Saal-Navigation angepasst (Pill-Buttons, grüner Akzent) —
+diese Änderung ist im Commit `4e21fdd` bereits enthalten, da sie vor dem finalen Commit erfolgte.
+
+## 8. Offene manuelle Aufgaben
+
+- **Station 3** (`selbstcheck_inventur.html`): 15-Karten-Selbstcheck, Sortierübung Koffer/Weiche,
+  Inventurbericht kopieren — eigenständig im Browser.
+- **Station 4** (`wochenkarte_fluegelbau.html`): vier Räume beleuchten (Di–Fr), drei Abschluss-Haken
+  setzen — eigenständig im Browser.

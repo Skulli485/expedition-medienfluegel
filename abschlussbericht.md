@@ -57,8 +57,9 @@ Durchgeführt und vom User per Screenshot bestätigt:
 `4e21fdd` — „Expedition Medienflügel: drei Säle von Hand, drei Befunde". Der Expeditionsstand wurde
 zunächst wie gefordert lokal gesichert und anschließend auf GitHub veröffentlicht.
 
-Nachträglich wurde noch das Design der Saal-Navigation angepasst (Pill-Buttons, grüner Akzent) —
-diese Änderung ist im Commit `4e21fdd` bereits enthalten, da sie vor dem finalen Commit erfolgte.
+Nachträglich wurde die Oberfläche als dunkler Medienkatalog mit nummerierten Sälen,
+Inventarsignaturen und aktenartigen Medienkarten neu gestaltet. Medienkarten öffnen vor dem
+Wechsel zu einer vorbereiteten Netflix- oder JustWatch-Suche einen Bestätigungsdialog.
 
 ## 8. Manuelle Aufgaben
 

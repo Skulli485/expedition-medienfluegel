@@ -1,61 +1,510 @@
 :root {
-  color-scheme: light dark;
-  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e8decb;
+  background: #0b0c0b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --grund: #0b0c0b;
+  --flaeche: #141511;
+  --flaeche-hell: #1b1c18;
+  --papier: #d8ccb4;
+  --text: #e8decb;
+  --text-leise: #a89e8b;
+  --linie: #4d493f;
+  --linie-leise: #2b2c27;
+  --messing: #c49748;
+  --messing-hell: #e0b663;
+  --schatten: 0 18px 38px rgb(0 0 0 / 30%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--grund);
 }
 
 body {
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
-  padding: 1.5rem;
+  background:
+    linear-gradient(rgb(255 255 255 / 1.5%) 1px, transparent 1px) 0 0 / 100% 34px,
+    radial-gradient(circle at 50% -20%, #202119 0, transparent 42rem),
+    var(--grund);
 }
 
-nav[aria-label='Säle'] {
-  display: flex;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-nav[aria-label='Säle'] button {
-  padding: 0.5rem 1.25rem;
-  border: 1px solid #42b883;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
+button,
+a {
   font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--messing-hell);
+  outline-offset: 4px;
+}
+
+.archiv-shell {
+  width: min(1540px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+
+.archiv-kopf {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 9.5rem;
+  padding: 0.5rem 0 2rem;
+  border-bottom: 1px solid var(--linie);
+}
+
+.archiv-kopf h1,
+.saal-kopf h2,
+.akten-daten h3,
+.stream-dialog h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+.archiv-kopf h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2.7rem, 6vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.archiv-kopf p {
+  margin: 1rem 0 0;
+  color: var(--text-leise);
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  letter-spacing: 0.025em;
+}
+
+.archiv-emblem {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: center;
+  gap: 0.55rem;
+  width: clamp(6rem, 9vw, 8.5rem);
+}
+
+.archiv-emblem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 28%));
+}
+
+.inventar-marke {
+  width: 100%;
+  padding: 0.55rem 0;
+  border-block: 1px solid var(--messing);
+  color: var(--messing);
+  font: 0.76rem/1.1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.saal-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 clamp(2.25rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--linie);
+}
+
+.saal-navigation button {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+  min-height: 4.4rem;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.5rem);
+  border: 0;
+  border-right: 1px solid var(--linie);
+  background: transparent;
+  color: var(--text-leise);
+  font-size: clamp(0.78rem, 1.35vw, 1rem);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.saal-navigation button:first-child {
+  border-left: 1px solid var(--linie);
+}
+
+.saal-navigation button span {
+  color: var(--papier);
+  font: 1.35rem/1 Georgia, "Times New Roman", serif;
+}
+
+.saal-navigation button:hover {
+  color: var(--text);
+  background: rgb(255 255 255 / 2.5%);
+}
+
+.saal-navigation button[aria-pressed="true"] {
+  color: var(--messing-hell);
+  background: linear-gradient(90deg, rgb(196 151 72 / 9%), transparent);
+  box-shadow: inset 0 -2px var(--messing);
+}
+
+.saal-navigation button[aria-pressed="true"] span {
+  color: var(--messing-hell);
+}
+
+.saal-kopf {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 0.5rem 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.saal-kopf::after {
+  align-self: center;
+  height: 1px;
+  background: var(--linie);
+  content: "";
+}
+
+.saal-kopf h2 {
+  grid-row: span 2;
+  margin: 0;
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.saal-kopf p {
+  margin: 0;
+  color: var(--messing-hell);
+  font: 0.75rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: clamp(0.85rem, 1.4vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.medienakte {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(112px, 42%) minmax(0, 1fr);
+  min-height: 270px;
+  overflow: hidden;
+  border: 1px solid var(--linie);
+  color: var(--text);
+  background: linear-gradient(145deg, #191a16, #11120f 68%);
+  box-shadow: var(--schatten);
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.medienakte:hover {
+  border-color: var(--messing);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgb(0 0 0 / 42%);
+}
+
+.medienakte::after {
+  position: absolute;
+  inset: 0;
+  border-left: 3px solid transparent;
+  pointer-events: none;
+  content: "";
+  transition: border-color 180ms ease;
+}
+
+.medienakte:hover::after,
+.medienakte:focus-visible::after {
+  border-left-color: var(--messing);
+}
+
+.signatur {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  min-width: 5.6rem;
+  padding: 0.4rem 0.65rem;
+  color: #201c15;
+  background: var(--papier);
+  font: 0.68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.1em;
+}
+
+.medienakte img {
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  object-fit: cover;
+  background: #25251f;
+  filter: saturate(0.82) contrast(1.04);
+  transition: filter 180ms ease, transform 300ms ease;
+}
+
+.medienakte:hover img {
+  filter: saturate(1) contrast(1.02);
+  transform: scale(1.018);
+}
+
+.akten-daten {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 2.2rem 1rem 0.9rem;
+}
+
+.akten-daten h3 {
+  overflow-wrap: anywhere;
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--linie-leise);
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.akten-daten dl {
+  display: grid;
+  grid-template-columns: 4.3rem minmax(0, 1fr);
+  gap: 0.3rem 0.65rem;
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.akten-daten dt {
+  color: var(--text-leise);
+}
+
+.akten-daten dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.akten-daten .bewertung {
+  color: var(--messing-hell);
+  font-weight: 700;
+}
+
+.stream-hinweis {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  color: var(--messing-hell);
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.leerstand {
+  padding: 3rem 0;
+  border-block: 1px solid var(--linie);
+  color: var(--text-leise);
+}
+
+.archiv-fuss {
+  margin-top: 3.25rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--linie);
+  color: var(--text-leise);
+  font: 0.68rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.stream-dialog {
+  width: min(34rem, calc(100% - 2rem));
+  padding: 0;
+  border: 1px solid var(--messing);
+  color: var(--text);
+  background: #151612;
+  box-shadow: 0 30px 90px rgb(0 0 0 / 70%);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.stream-dialog::backdrop {
+  background: rgb(0 0 0 / 78%);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-inhalt {
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+}
+
+.dialog-signatur {
+  color: var(--messing);
+  font: 0.68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.15em;
+}
+
+.stream-dialog h2 {
+  margin: 1rem 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.stream-dialog p {
+  color: var(--text-leise);
+}
+
+.stream-dialog .dialog-notiz {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--linie);
+  font-size: 0.78rem;
+}
+
+.dialog-aktionen {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+.dialog-aktionen button {
+  min-height: 2.8rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--linie);
+  color: var(--text);
+  background: transparent;
   cursor: pointer;
 }
 
-nav[aria-label='Säle'] button[aria-pressed='true'] {
-  background: #42b883;
-  border-color: #42b883;
-  color: #04120b;
-  font-weight: bold;
+.dialog-aktionen button:hover {
+  border-color: var(--messing);
 }
 
-ul.karten {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
+.dialog-aktionen .primaer {
+  border-color: var(--messing);
+  color: #17130d;
+  background: var(--messing-hell);
+  font-weight: 700;
 }
 
-ul.karten img {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  background: #ddd;
+@media (max-width: 720px) {
+  .archiv-shell {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .archiv-kopf {
+    display: block;
+    min-height: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .archiv-kopf h1 {
+    max-width: 7ch;
+    font-size: clamp(2.65rem, 12vw, 3.5rem);
+    white-space: normal;
+  }
+
+  .archiv-emblem {
+    position: absolute;
+    top: 0;
+    right: 0;
+    gap: 0.25rem;
+    width: clamp(4rem, 19vw, 5.25rem);
+  }
+
+  .inventar-marke {
+    padding: 0.35rem 0;
+    font-size: 0.58rem;
+  }
+
+  .saal-navigation {
+    margin-bottom: 2.5rem;
+  }
+
+  .saal-navigation button {
+    min-height: 4.8rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.25rem;
+    font-size: clamp(0.56rem, 2.5vw, 0.72rem);
+    letter-spacing: 0.025em;
+  }
+
+  .saal-navigation button span {
+    font-size: 1.1rem;
+  }
+
+  .saal-kopf {
+    display: block;
+  }
+
+  .saal-kopf h2 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(2.25rem, 12vw, 3.35rem);
+  }
+
+  .saal-kopf::after {
+    display: block;
+    margin-top: 0.85rem;
+  }
+
+  .karten {
+    grid-template-columns: 1fr;
+  }
+
+  .medienakte {
+    grid-template-columns: minmax(105px, 38%) minmax(0, 1fr);
+    min-height: 280px;
+  }
+
+  .medienakte img {
+    min-height: 280px;
+  }
+
+  .akten-daten {
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+
+  .akten-daten dl {
+    grid-template-columns: 3.8rem minmax(0, 1fr);
+    gap: 0.28rem 0.45rem;
+    font-size: 0.7rem;
+  }
+
+  .dialog-aktionen {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-aktionen button {
+    width: 100%;
+  }
 }
 
-ul.karten dl {
-  margin: 0;
-  font-size: 0.9rem;
-}
-
-ul.karten dt {
-  font-weight: bold;
-}
-
-ul.karten dd {
-  margin: 0 0 0.5rem;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

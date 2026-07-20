@@ -1,27 +1,26 @@
 <script setup>
+import MedienKarte from './MedienKarte.vue'
+
 defineProps({
-  karten: { type: Array, required: true }
+  karten: { type: Array, required: true },
+  saalNummer: { type: String, required: true }
 })
+
+defineEmits(['stream'])
 </script>
 
 <template>
-  <section aria-labelledby="saal-keller-h">
-    <h2 id="saal-keller-h">Archivkeller</h2>
-    <p v-if="!karten.length">Keine Karten in diesem Saal.</p>
-    <ul class="karten">
-      <li v-for="karte in karten" :key="karte.id">
-        <article>
-          <img :src="karte.bild" :alt="`Poster von ${karte.titel}`" loading="lazy" />
-          <h3>{{ karte.titel }}</h3>
-          <dl>
-            <dt>Genres</dt><dd>{{ karte.genres || 'unbekannt' }}</dd>
-            <dt>Premiere</dt><dd>{{ karte.premiere || 'unbekannt' }}</dd>
-            <dt>Sender</dt><dd>{{ karte.sender || 'unbekannt' }}</dd>
-            <dt>Land</dt><dd>{{ karte.land || 'unbekannt' }}</dd>
-            <dt>Bewertung</dt><dd>{{ karte.bewertung ?? 'ohne Bewertung' }}</dd>
-          </dl>
-        </article>
-      </li>
+  <section aria-label="Bestand im Archivkeller">
+    <p v-if="!karten.length" class="leerstand">Keine Medien in diesem Saal.</p>
+    <ul v-else class="karten">
+      <MedienKarte
+        v-for="(karte, index) in karten"
+        :key="karte.id"
+        :karte="karte"
+        :index="index"
+        :saal-nummer="saalNummer"
+        @stream="$emit('stream', $event)"
+      />
     </ul>
   </section>
 </template>

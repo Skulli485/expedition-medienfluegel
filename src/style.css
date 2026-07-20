@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+}
+
+nav[aria-label='Säle'] {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+nav[aria-label='Säle'] button {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid #42b883;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+nav[aria-label='Säle'] button[aria-pressed='true'] {
+  background: #42b883;
+  border-color: #42b883;
+  color: #04120b;
+  font-weight: bold;
+}
+
+ul.karten {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+ul.karten img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #ddd;
+}
+
+ul.karten dl {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+ul.karten dt {
+  font-weight: bold;
+}
+
+ul.karten dd {
+  margin: 0 0 0.5rem;
+}

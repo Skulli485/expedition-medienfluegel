@@ -5,10 +5,10 @@ Sie ersetzt keine der Original-Aufgaben-Dateien und ist nicht Teil des Projekt-C
 
 ## 1. Erledigte Stationen
 
-Phase 1–9 und 11 vollständig abgeschlossen (Auftragsanalyse, Projekt-Setup, Basislager, Bestand,
-drei Säle, technische Prüfung, DevTools, drei Befunde, Codebefund, Commit).
-Phase 10 (Station 3 „Selbstcheck" und Station 4 „Wochenkarte") ist die eigene Übung des Users
-und bleibt bewusst offen.
+Alle vier Stationen sind vollständig abgeschlossen: Auftragsanalyse, Projekt-Setup, Basislager,
+Bestand, drei Säle, technische Prüfung, DevTools, drei Befunde, Codebefund und Commit sowie der
+Selbstcheck und die Wochenkarte. Der User hat am 20.07.2026 bestätigt, den Selbstcheck durchgeführt
+und die Wochenkarte angesehen zu haben.
 
 ## 2. Erstellte/geänderte Dateien
 
@@ -53,14 +53,15 @@ Durchgeführt und vom User per Screenshot bestätigt:
 
 ## 7. Commit
 
-`4e21fdd` — „Expedition Medienflügel: drei Säle von Hand, drei Befunde". Kein Push, lokal.
+`4e21fdd` — „Expedition Medienflügel: drei Säle von Hand, drei Befunde". Der Expeditionsstand wurde
+zunächst wie gefordert lokal gesichert und anschließend auf GitHub veröffentlicht.
 
 Nachträglich wurde noch das Design der Saal-Navigation angepasst (Pill-Buttons, grüner Akzent) —
 diese Änderung ist im Commit `4e21fdd` bereits enthalten, da sie vor dem finalen Commit erfolgte.
 
-## 8. Offene manuelle Aufgaben
+## 8. Manuelle Aufgaben
 
-- **Station 3** (`selbstcheck_inventur.html`): 15-Karten-Selbstcheck, Sortierübung Koffer/Weiche,
-  Inventurbericht kopieren — eigenständig im Browser.
-- **Station 4** (`wochenkarte_fluegelbau.html`): vier Räume beleuchten (Di–Fr), drei Abschluss-Haken
-  setzen — eigenständig im Browser.
+- **Station 3** (`selbstcheck_inventur.html`): vom User durchgeführt und bestätigt.
+- **Station 4** (`wochenkarte_fluegelbau.html`): vom User angesehen und bestätigt.
+
+Damit sind alle vier Stationen der OPERATION FLÜGELBAU abgeschlossen.

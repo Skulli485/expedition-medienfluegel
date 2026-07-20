@@ -15,7 +15,8 @@ und die Wochenkarte angesehen zu haben.
 Alle in `expedition-medienfluegel/` (Geschwisterordner zum Aufgaben-Paket):
 
 - `src/App.vue`, `src/style.css` — neu geschrieben
-- `src/bestand.js` — neu (9 Datensätze, exakt aus `expedition_medienfluegel.html` übernommen)
+- `src/bestand.js` — ursprünglich 9 Pflicht-Datensätze aus `expedition_medienfluegel.html`,
+  anschließend um 9 TVMaze-Serien auf insgesamt 18 Datensätze erweitert
 - `src/components/SaalSerien.vue`, `SaalDokumentation.vue`, `SaalArchivkeller.vue` — neu
 - `befunde.md` — neu (drei bestätigte Befund-Zettel)
 - Entfernt: `src/components/HelloWorld.vue`, Demo-Assets (`hero.png`, `vite.svg`, `vue.svg`), `public/icons.svg`
@@ -65,3 +66,10 @@ diese Änderung ist im Commit `4e21fdd` bereits enthalten, da sie vor dem finale
 - **Station 4** (`wochenkarte_fluegelbau.html`): vom User angesehen und bestätigt.
 
 Damit sind alle vier Stationen der OPERATION FLÜGELBAU abgeschlossen.
+
+## 9. Erweiterung des Seriensaals
+
+Nach Abschluss der Pflichtaufgabe wurde der Seriensaal um Wednesday, Lucifer, Supernatural,
+Young Sheldon, Bones, Dr. House, Grey's Anatomy, Criminal Minds und The Big Bang Theory ergänzt.
+Die Metadaten stammen wie der ursprüngliche Bestand aus TVMaze. Der Bestand umfasst nun
+18 Karten insgesamt, davon 13 im Seriensaal; alle IDs sind eindeutig.

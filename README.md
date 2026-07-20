@@ -7,8 +7,11 @@ oder Store, um bewusst an die Grenzen dieses Ansatzes zu stoßen.
 ## Was gebaut wurde
 
 - **Drei Säle von Hand:** `SaalSerien`, `SaalDokumentation`, `SaalArchivkeller` zeigen je ihren
-  Teil des Bestands als Karten. Der Bestand liegt zentral in `src/bestand.js` (9 Datensätze aus
+  Teil des Bestands als Karten. Der Bestand liegt zentral in `src/bestand.js` (18 Datensätze aus
   dem TVMaze-Katalog) und wird ausschließlich als Prop `karten` an die Säle gereicht.
+- **Erweiterter Seriensaal:** Zusätzlich zum ursprünglichen Expeditionsbestand enthält der Saal
+  Wednesday, Lucifer, Supernatural, Young Sheldon, Bones, Dr. House, Grey's Anatomy,
+  Criminal Minds und The Big Bang Theory.
 - **Saalwechsel:** eine `currentSaal`-Ref in `App.vue`, gesteuert über eine kleine Navigation mit
   drei Pill-Buttons (grüner Akzent, `aria-pressed` für den aktiven Saal).
 - **Design:** eigene Anpassung der Saal-Navigation (abgerundete Pill-Buttons statt Standard-Buttons,
@@ -29,7 +32,7 @@ die kommenden Tage der Woche (`vue-router` am Dienstag, Pinia am Mittwoch).
 ```text
 src/
 ├── App.vue                       Bestand, currentSaal-Ref, Saalwechsel
-├── bestand.js                    9 Katalogkarten, aufgeteilt über das Feld saal
+├── bestand.js                    18 Katalogkarten, aufgeteilt über das Feld saal
 ├── style.css                     Saal-Navigation, Karten-Grid
 └── components/
     ├── SaalSerien.vue
